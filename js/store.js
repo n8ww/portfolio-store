@@ -463,14 +463,27 @@ void main(){
       body.scrollTop = 0;
       if (i === 2) summary();
     };
+    const touch = matchMedia('(hover: none)').matches;
+    let savedY = 0;
+    const freeze = on => {
+      if (!touch) return;
+      const b = document.body;
+      if (on) { savedY = scrollY; b.style.position = 'fixed'; b.style.top = -savedY + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%'; }
+      else { b.style.position = ''; b.style.top = ''; b.style.left = ''; b.style.right = ''; b.style.width = ''; window.scrollTo(0, savedY); if (lenis) lenis.scrollTo(savedY, { immediate: true, force: true }); }
+    };
     const open = (pre = {}) => {
       lastFocus = document.activeElement;
       restore(); check('world', pre.world); check('pack', pre.pack);
       form.style.display = ''; done.classList.remove('is-on');
-      el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); lockScroll(true);
-      go(0); setTimeout(() => { const f = $('input', steps[0]); f && f.focus({ preventScroll: true }); }, 650);
+      el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); document.body.classList.add('order-open'); lockScroll(true); freeze(true);
+      go(0);
+      if (!touch) setTimeout(() => { const f = $('input', steps[0]); f && f.focus({ preventScroll: true }); }, 650);
     };
-    const close = () => { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); lockScroll(false); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); };
+    const close = () => {
+      el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); document.body.classList.remove('order-open');
+      lockScroll(false); freeze(false);
+      lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+    };
 
     const normalizePhone = p => { let d = (p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '966' + d.slice(1); if (d.startsWith('5') && d.length === 9) d = '966' + d; return d; };
     const validate = i => {
@@ -499,22 +512,27 @@ void main(){
     const summary = () => { $('#orderSum').innerHTML = rows(data()).map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join(''); };
     const message = d => [`طلب جديد — ${C.brand.ar} ✦`, ''].concat(rows(d).filter(r => r[1] !== '—').map(([k, v]) => `${k}: ${v}`)).join('\n');
 
-    const submit = async () => {
+    const submit = () => {
       if (!validate(2)) return;
-      const d = data(), msg = message(d), btn = $('#orderSend');
+      const d = data(), msg = message(d);
       const wa = `https://wa.me/${C.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
       $('#doneWa').href = wa;
-      btn.classList.add('is-busy');
-      try { window.open(wa, '_blank', 'noopener'); } catch (e) {}
-      try {
-        await fetch(`https://formsubmit.co/ajax/${C.contact.email}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ _subject: `طلب بورتفوليو — ${d.name} — ${d.pack}`, _template: 'table', _captcha: 'false', ...Object.fromEntries(rows(d).map(([k, v]) => [k, v])), 'واتساب': `https://wa.me/${d.phoneIntl}` })
-        });
-      } catch (e) {}
-      btn.classList.remove('is-busy');
+      /* success screen first, so nothing ever looks stuck */
       form.style.display = 'none'; done.classList.add('is-on'); body.scrollTop = 0;
       try { localStorage.removeItem(KEY); } catch (e) {}
+      /* WhatsApp through a real link click (more reliable than window.open on phones) */
+      try {
+        const a = document.createElement('a'); a.href = wa; a.target = '_blank'; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+      } catch (e) {}
+      /* email copy in the background, never blocks the UI */
+      try {
+        const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 8000);
+        fetch(`https://formsubmit.co/ajax/${C.contact.email}`, {
+          method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: `طلب بورتفوليو — ${d.name} — ${d.pack}`, _template: 'table', _captcha: 'false', ...Object.fromEntries(rows(d).map(([k, v]) => [k, v])), 'واتساب': `https://wa.me/${d.phoneIntl}` })
+        }).catch(() => {});
+      } catch (e) {}
     };
 
     document.addEventListener('click', e => {
