@@ -376,7 +376,7 @@ body.in-worlds .pnav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .order.is-open{visibility:visible}
 .order__bg{position:absolute;inset:0;background:rgba(5,5,10,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .6s var(--ease)}
 .order.is-open .order__bg{opacity:1}
-.order__panel{position:absolute;top:0;bottom:0;inset-inline-start:0;width:min(720px,100%);background:#0b0b14;border-inline-end:1px solid var(--line);transform:translateX(100%);transition:transform .8s var(--ease);display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+.order__panel{position:absolute;top:0;bottom:0;height:100%;max-height:100dvh;inset-inline-start:0;width:min(720px,100%);background:#0b0b14;border-inline-end:1px solid var(--line);transform:translateX(100%);transition:transform .8s var(--ease);display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
 .order.is-open .order__panel{transform:none}
 .order__hd{display:flex;justify-content:space-between;align-items:center;padding:22px var(--gut) 18px;border-bottom:1px solid var(--line)}
 .order__hd b{font:800 26px/1 var(--display)}
@@ -389,7 +389,7 @@ body.in-worlds .pnav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .order__prog span::before{content:"";height:2px;background:var(--line);border-radius:2px;transition:background .5s}
 .order__prog span.is-done::before,.order__prog span.is-on::before{background:var(--accent)}
 .order__prog span.is-on{color:var(--ink)}
-.order__body{overflow:auto;-webkit-overflow-scrolling:touch;padding:26px var(--gut) calc(40px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.order__body{overflow:auto;min-height:0;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:26px var(--gut) calc(40px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 @media(max-width:640px){.order__body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.order__hd{padding-top:calc(16px + env(safe-area-inset-top))}}
 @media(hover:none){.order .field input,.order .field select,.order .field textarea{font-size:16px}}
 body.order-open .side-tab{opacity:0;pointer-events:none}
