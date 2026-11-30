@@ -56,16 +56,16 @@ window.STORE = {
       shots: { desktop: 'assets/work/cinematic-desktop.jpg', mobile: 'assets/work/cinematic-mobile.jpg', mobileTall: '' }
     },
     {
-      id: 'glass', num: '03',
-      name: 'زجاجي', en: 'GLASS',
-      kicker: 'بورتفوليو شخصي · طبقات شفافة',
-      desc: 'كروت زجاجية تطفو فوق خلفية ضبابية متحرّكة. يعطي إحساس المنتج التقني الحديث، ويخلّي كل رقم وشهادة تبرز لحالها.',
-      tags: ['Glassmorphism', 'كروت', 'إحصائيات', 'شهادات'],
+      id: 'aura', num: '03',
+      name: 'أورا', en: 'AURA',
+      kicker: 'بورتفوليو شخصي · تدرّجات ناعمة',
+      desc: 'تدرّج سماوي ناعم بلمسات وردية، عنوان سيريف ليموني يلمع، واسمك بالعربي بكشيدة ممدودة. فاتح وجريء بنفس الوقت، للي يبي حضور فني يختلف عن الكل.',
+      tags: ['وضع فاتح', 'تدرّجات', 'سيريف + كوفي', 'ثنائي اللغة'],
       from: 2400,
-      palette: ['#040a0c', '#0b2a33', '#0f766e', '#67e8f9'],
-      accent: '#5eead4', ink: '#04090b',
-      live: '',
-      shots: { desktop: 'assets/work/glass-desktop.jpg', mobile: 'assets/work/glass-mobile.jpg', mobileTall: '' }
+      palette: ['#0b1030', '#2b3f8f', '#8aa0ff', '#ff9bb0'],
+      accent: '#d8ff3d', ink: '#0b1030',
+      live: 'https://abdulmalek.site/portfolio2/',
+      shots: { desktop: 'assets/work/aura-desktop.jpg', mobile: 'assets/work/aura-mobile.jpg', mobileTall: 'assets/work/aura-mobile-tall.jpg' }
     }
   ],
 
