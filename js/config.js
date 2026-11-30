@@ -69,7 +69,7 @@ window.STORE = {
     }
   ],
 
-  /* أعمال أخرى (شريط متحرك) */
+  /* أعمال أخرى — القسم محذوف من الصفحة حاليًا؛ القائمة محفوظة لو رجعته */
   others: [
     { name: 'وِكاد — منصة حجز ضيافة', url: 'https://wekad.store', img: 'assets/work/other-wekad.jpg' },
     { name: 'صيت — وكالة تسويق', url: 'https://seetagency.site', img: 'assets/work/other-seet.jpg' },

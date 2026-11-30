@@ -78,12 +78,13 @@
     $('#stage').innerHTML = C.worlds.map(worldHTML).join('');
     $('#pnav').innerHTML = C.worlds.map((w, i) => `<button type="button" data-go="${i}"><small>${w.num}</small>${esc(w.name)}</button>`).join('');
 
-    const cards = C.others.map(o => `
+    const othersTrack = $('#othersTrack');
+    const cards = !othersTrack ? '' : (C.others || []).map(o => `
 <a class="ocard${o.portrait ? ' ocard--portrait' : ''}" href="${esc(o.url)}" target="_blank" rel="noopener" data-cursor="زيارة">
   <img src="${o.img}" alt="${esc(o.name)}" loading="lazy">
   <figcaption>${esc(o.name)}<span>${esc(host(o.url))}</span></figcaption>
 </a>`).join('');
-    $('#othersTrack').innerHTML = cards + cards;
+    if (othersTrack) othersTrack.innerHTML = cards + cards;
 
     $('#packs').innerHTML = C.packages.map(packHTML).join('');
     $('#faq').innerHTML = C.faq.map(f => `<details data-reveal><summary>${esc(f.q)}<i></i></summary><div class="faq__a">${esc(f.a)}</div></details>`).join('');
