@@ -491,6 +491,7 @@ void main(){
       let ok = true;
       $$('[data-req]', steps[i]).forEach(f => {
         const inp = $('input,select,textarea', f); const v = inp.value.trim(); let good = !!v;
+        if (inp.type === 'checkbox') good = inp.checked;
         if (good && inp.type === 'tel') good = /^(?:\+?966|0)?5\d{8}$/.test(v.replace(/[\s-]/g, ''));
         if (good && inp.type === 'email') good = /^\S+@\S+\.\S+$/.test(v);
         f.classList.toggle('is-err', !good); if (!good) ok = false;
@@ -505,7 +506,7 @@ void main(){
         const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return;
         Object.entries(d).forEach(([k, v]) => {
           const inputs = $$(`[name="${k}"]`, form); if (!inputs.length) return;
-          if (inputs[0].type === 'radio') check(k, v); else inputs[0].value = v;
+          if (inputs[0].type === 'radio') check(k, v); else if (inputs[0].type === 'checkbox') inputs[0].checked = !!v; else inputs[0].value = v;
         });
       } catch (e) {}
     };

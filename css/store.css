@@ -479,3 +479,17 @@ body.order-open .side-tab{opacity:0;pointer-events:none}
   .cue{display:none}
   .hud__corner{display:none}
 }
+
+/* ---------- consent checkbox ---------- */
+.consent__row{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:14px 16px;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
+.consent__row:hover{background:rgba(255,255,255,.05)}
+.consent__row input{position:absolute;opacity:0;width:1px;height:1px}
+.consent__box{flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;border:1px solid var(--line-2);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.consent__box svg{width:13px;height:13px;stroke:var(--accent-ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s var(--ease)}
+.consent__row input:checked ~ .consent__box{background:var(--accent);border-color:var(--accent)}
+.consent__row input:checked ~ .consent__box svg{opacity:1;transform:scale(1)}
+.consent__row input:focus-visible ~ .consent__box{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+.consent__txt{font:400 14px/1.7 var(--body);color:var(--ink-2)}
+.consent__txt a{color:var(--accent);border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.field.is-err .consent__row{border-color:#ff6b6b}
+.packs__note .link{font-size:13px;margin-inline-start:6px}
